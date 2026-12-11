@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartPlant</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <nav class="navbar navbar-dark bg-success">
+            <div class="container">
+                <span class="navbar-brand">
+                    SmartPlant
+                </span>
+            </div>
+        </nav>
+
+        <main class="container py-4">
+
+            <h1 id="dashboard-title">
+                SmartPlant Dashboard
+            </h1>
+
+            <p class="text-muted">
+                Intelligent plantepleje
+            </p>
+
+            <!-- Plant selection and search -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+                    <plant-selection></plant-selection>
+                </div>
+
+                <div class="col-md-6">
+                    <plant-search></plant-search>
+                </div>
+
+            </div>
+
+            <!-- Current sensor readings -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-6 col-lg-3">
+                    <soil-moisture></soil-moisture>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <light-level></light-level>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <grow-light-status></grow-light-status>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <water-tank-status></water-tank-status>
+                </div>
+
+            </div>
+
+            <!-- Historical readings -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+                    <soil-moisture-chart></soil-moisture-chart>
+                </div>
+
+                <div class="col-md-6">
+                    <light-level-chart></light-level-chart>
+                </div>
+
+            </div>
+
+            <!-- Watering -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-8">
+                    <watering-history></watering-history>
+                </div>
+
+                <div class="col-md-4">
+                    <manual-watering></manual-watering>
+                </div>
+
+            </div>
+
+            <!-- Settings and alerts -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-6">
+                    <plant-settings></plant-settings>
+                </div>
+
+                <div class="col-md-6">
+                    <system-alerts></system-alerts>
+                </div>
+
+            </div>
+
+            <!-- US23 - Last updated -->
+            <footer class="text-center text-muted">
+
+                Sidst opdateret:
+
+                <span id="last-updated">
+                    {{ formatDate(lastUpdated) }}
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- External libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Configuration -->
+    <script src="js/config.js"></script>
+
+    <!-- API services -->
+    <script src="services/sensorApi.js"></script>
+    <script src="services/plantApi.js"></script>
+    <script src="services/settingsApi.js"></script>
+    <script src="services/wateringApi.js"></script>
+    <script src="services/statusApi.js"></script>
+
+    <!-- Vue components -->
+    <script src="components/SoilMoisture.js"></script>
+    <script src="components/LightLevel.js"></script>
+    <script src="components/PlantSearch.js"></script>
+    <script src="components/PlantSelection.js"></script>
+    <script src="components/SoilMoistureChart.js"></script>
+    <script src="components/LightLevelChart.js"></script>
+    <script src="components/WateringHistory.js"></script>
+    <script src="components/ManualWatering.js"></script>
+    <script src="components/PlantSettings.js"></script>
+    <script src="components/GrowLightStatus.js"></script>
+    <script src="components/SystemAlerts.js"></script>
+    <script src="components/WaterTankStatus.js"></script>
+
+    <!-- Main application -->
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
